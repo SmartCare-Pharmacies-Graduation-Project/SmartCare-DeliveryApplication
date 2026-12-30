@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0877f9"/>
+      <stop offset=".52" stop-color="#1748c9"/>
+      <stop offset="1" stop-color="#f20a82"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#087cf4"/>
+      <stop offset=".49" stop-color="#a73fe0"/>
+      <stop offset="1" stop-color="#ff3b9c"/>
+    </linearGradient>
+    <linearGradient id="scooter" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#087cf4"/>
+      <stop offset=".5" stop-color="#1236ae"/>
+      <stop offset="1" stop-color="#071958"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff56b2"/>
+      <stop offset="1" stop-color="#ec087f"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ff4ca8"/>
+      <stop offset=".62" stop-color="#ec087f"/>
+      <stop offset=".64" stop-color="#122b8e"/>
+      <stop offset="1" stop-color="#071958"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".48" cy=".38" r=".72">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#eaf2ff"/>
+    </radialGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="13"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".2"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="card">
+      <rect x="30" y="30" width="964" height="964" rx="190"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#eef3ff"/>
+  <g clip-path="url(#card)">
+    <rect x="30" y="30" width="964" height="964" fill="url(#frame)"/>
+    <rect x="48" y="48" width="928" height="928" rx="174" fill="url(#glow)"/>
+    <path d="M48 420C155 150 333 62 620 48H222C126 48 48 126 48 222Z" fill="#0874ee" opacity=".1"/>
+    <path d="M235 900c170-106 420-85 741-258-52 151-182 283-389 334H308Z" fill="url(#frame)"/>
+
+    <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+      <g stroke="#1882f4">
+        <path d="M210 280h135l83 83h82"/>
+        <path d="M280 205v83l98 98"/>
+        <path d="M390 160v82l89 89"/>
+        <path d="M172 390h132l52 52h106"/>
+        <path d="M218 500h143l40 42h84"/>
+      </g>
+      <g stroke="#f443a0">
+        <path d="M816 280H680l-79 82h-70"/>
+        <path d="M745 205v82l-97 98"/>
+        <path d="M634 160v82l-88 89"/>
+        <path d="M850 390H715l-52 52h-90"/>
+        <path d="M804 500H662l-42 42h-79"/>
+      </g>
+    </g>
+    <g fill="#fff" stroke-width="10">
+      <g stroke="#1882f4">
+        <circle cx="210" cy="280" r="12"/><circle cx="280" cy="205" r="12"/>
+        <circle cx="390" cy="160" r="12"/><circle cx="172" cy="390" r="12"/>
+        <circle cx="218" cy="500" r="12"/>
+      </g>
+      <g stroke="#f443a0">
+        <circle cx="816" cy="280" r="12"/><circle cx="745" cy="205" r="12"/>
+        <circle cx="634" cy="160" r="12"/><circle cx="850" cy="390" r="12"/>
+        <circle cx="804" cy="500" r="12"/>
+      </g>
+    </g>
+
+    <g filter="url(#shadow)">
+      <rect x="332" y="174" width="360" height="362" rx="72" fill="url(#cross)"/>
+      <rect x="188" y="328" width="648" height="238" rx="76" fill="url(#cross)"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M410 295c26 0 50 12 67 31l-44 45"/>
+      <path d="M612 295c-27 0-50 12-67 31l45 45"/>
+      <path d="M242 415h92l43 44h66"/>
+      <path d="M780 415h-92l-43 44h-66"/>
+    </g>
+
+    <g>
+      <circle cx="312" cy="752" r="89" fill="#071958"/>
+      <circle cx="312" cy="752" r="54" fill="#f7f9ff"/>
+      <circle cx="312" cy="752" r="27" fill="url(#scooter)"/>
+      <circle cx="730" cy="752" r="89" fill="#071958"/>
+      <circle cx="730" cy="752" r="54" fill="#f7f9ff"/>
+      <circle cx="730" cy="752" r="27" fill="url(#scooter)"/>
+      <path d="M255 695c47-74 147-102 243-76l113 32 89 74c22 19 37 42 39 67l-48 14-58-86-97-24-51 57-191 0c-42 0-75-16-93-36Z" fill="url(#scooter)"/>
+      <path d="M269 682c62-77 149-88 227-63l117 36 78 65" fill="none" stroke="url(#pink)" stroke-width="17" stroke-linecap="round"/>
+      <path d="M397 679h179c32 0 56 22 56 50v14H387Z" fill="#1236ae"/>
+      <path d="M610 670l43 7-13-123 49-84" fill="none" stroke="#071958" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M666 470l57 4" fill="none" stroke="#071958" stroke-width="26" stroke-linecap="round"/>
+    </g>
+
+    <g>
+      <path d="M494 495c34-64 87-99 142-87 42 9 67 45 58 87l-19 73c-9 38-40 67-79 74l-105 18-77-76Z" fill="url(#scooter)"/>
+      <path d="M526 505c39-37 90-44 121-21l61 51c17 14 11 43-12 50-18 6-35 4-52-8l-57-38-46 69-70-38Z" fill="#fff"/>
+      <path d="M508 592l111 2c42 0 63 25 50 54l-48 101c-11 24-41 33-62 17-17-13-19-31-10-52l29-62-114-3Z" fill="url(#scooter)"/>
+      <path d="M542 397c-4-46 27-81 73-81 44 0 75 29 79 68 2 24-10 52-31 73l-79 25-42-33Z" fill="url(#helmet)"/>
+      <path d="M606 365c20 1 46 14 69 35l-4 27c-3 20-12 39-26 54-15-13-30-32-42-52-16-26-25-47-23-56 2-6 11-9 26-8Z" fill="#f5f8ff"/>
+      <path d="M514 475l-83-12c-25-4-44 10-53 34l-37 99 89 30 57-90 56 5 20-45Z" fill="#f5f8ff" stroke="#1236ae" stroke-width="15" stroke-linejoin="round"/>
+      <path d="M422 455l-63-9c-28-4-50 10-59 37l-37 116c-7 22 2 42 23 49l158 49c23 7 45-4 52-27l40-120c8-25-3-46-27-53Z" fill="url(#scooter)"/>
+      <path d="M423 476l-55-7c-16-2-28 6-33 21l-34 104c-4 12 1 20 13 24l133 41c12 4 21-1 25-14l35-107c4-12-1-20-13-24Z" fill="#f9fbff"/>
+      <path d="M395 545c17-39 48-58 78-46 31 13 39 47 23 79-17 32-49 47-77 34-29-13-38-38-24-67Z" fill="url(#cross)"/>
+      <path d="M415 571c11-14 26-23 44-28m-37 46c18-2 34-12 45-25m-60 13c8 8 19 12 30 11" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <rect x="30" y="30" width="964" height="964" rx="190" fill="none" stroke="url(#frame)" stroke-width="18"/>
+</svg>
