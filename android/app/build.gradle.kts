@@ -1,4 +1,7 @@
 import java.util.Properties
+import com.android.build.api.dsl.ApplicationExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.application")
@@ -15,7 +18,7 @@ if (localPropertiesFile.exists()) {
 
 val mapsApiKey: String = localProperties.getProperty("MAPS_API_KEY") ?: ""
 
-android {
+configure<ApplicationExtension> {
     namespace = "com.example.delviery_smartcare"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -23,11 +26,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        @Suppress("DEPRECATION")
-        jvmTarget = "17"
     }
 
     defaultConfig {
@@ -57,7 +55,11 @@ android {
     }
 }
 
-
+configure<KotlinAndroidProjectExtension> {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
 
 flutter {
     source = "../.."
