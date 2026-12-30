@@ -108,18 +108,20 @@ class BusyButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.busy = false,
+    this.enabled = true,
     this.color,
   });
 
   final String label;
   final VoidCallback onPressed;
   final bool busy;
+  final bool enabled;
   final Color? color;
 
   @override
   Widget build(BuildContext context) => FilledButton(
         style: FilledButton.styleFrom(backgroundColor: color),
-        onPressed: busy ? null : onPressed,
+        onPressed: busy || !enabled ? null : onPressed,
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: busy
