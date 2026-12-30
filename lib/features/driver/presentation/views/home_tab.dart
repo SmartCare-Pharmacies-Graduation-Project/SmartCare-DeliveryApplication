@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/brand.dart';
-import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../../data/models/driver_profile.dart';
 import '../cubits/duty_cubit.dart';
+import 'widgets/duty_stats.dart';
 import 'widgets/rider_map.dart';
+import 'widgets/shift_switch.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -35,9 +36,6 @@ class HomeTab extends StatelessWidget {
                 ),
         );
       }
-      final cashUsed = profile.cashLimit > 0
-          ? (profile.cashInHand / profile.cashLimit).clamp(0.0, 1.0)
-          : 0.0;
       return RefreshIndicator(
         onRefresh: cubit.refresh,
         child: ListView(
@@ -52,30 +50,7 @@ class HomeTab extends StatelessWidget {
                     _Warning('حسابك موقوف: ${profile.suspensionReason ?? ''}'),
                   if (state.locationWarning != null)
                     _Warning(state.locationWarning!),
-                  FadeSlideIn(
-                    child: Panel(
-                      child: Column(
-                        children: [
-                          LabelValue(
-                            'طلباتك الحالية',
-                            '${profile.activeOrders} من ${profile.maxActiveOrders}',
-                          ),
-                          LabelValue(
-                            'الكاش اللي معاك',
-                            money(profile.cashInHand),
-                          ),
-                          LabelValue('حد الكاش', money(profile.cashLimit)),
-                          const SizedBox(height: 8),
-                          LinearProgressIndicator(
-                            value: cashUsed,
-                            minHeight: 8,
-                            borderRadius: BorderRadius.circular(8),
-                            color: cashUsed > 0.85 ? Brand.warning : Brand.blue,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  FadeSlideIn(child: DutyStats(profile: profile)),
                   FadeSlideIn(
                     index: 2,
                     child: RiderMap(position: state.position),
@@ -113,26 +88,9 @@ class _Header extends StatelessWidget {
             ShiftStatus.onBreak => 'أنت في استراحة',
             ShiftStatus.offline => 'أنت خارج الخدمة',
           }),
-          SegmentedButton<ShiftStatus>(
-            style: SegmentedButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: Brand.navy,
-              selectedBackgroundColor: Brand.sky,
-              selectedForegroundColor: Brand.navy,
-            ),
-            showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(value: ShiftStatus.online, label: Text('متاح')),
-              ButtonSegment(value: ShiftStatus.onBreak, label: Text('استراحة')),
-              ButtonSegment(
-                value: ShiftStatus.offline,
-                label: Text('خارج الخدمة'),
-              ),
-            ],
-            selected: {profile.shift},
-            onSelectionChanged: busy
-                ? null
-                : (s) => context.read<DutyCubit>().setShift(s.first),
+          ShiftSwitch(
+            value: profile.shift,
+            onChanged: busy ? null : context.read<DutyCubit>().setShift,
           ),
         ],
       ),

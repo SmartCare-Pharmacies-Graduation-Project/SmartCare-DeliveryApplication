@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/widgets/ui_kit.dart';
 import '../cubits/assignments_cubit.dart';
 import 'widgets/assignment_card.dart';
+import 'widgets/waiting_panel.dart';
 
 class OrdersTab extends StatelessWidget {
   const OrdersTab({super.key});
@@ -24,11 +25,7 @@ class OrdersTab extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             children: [
               if (state.error != null) Panel(child: Text(state.error!)),
-              if (state.items.isEmpty)
-                const EmptyState(
-                  icon: Icons.inbox_rounded,
-                  text: 'مفيش طلبات دلوقتي. خليك متاح وهتوصلك العروض.',
-                ),
+              if (state.items.isEmpty) const WaitingPanel(),
               for (final (i, item) in state.items.indexed)
                 FadeSlideIn(
                   key: ValueKey(item.id),

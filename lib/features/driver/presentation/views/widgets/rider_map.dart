@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import '../../../../../core/theme/brand.dart';
 import '../../../../../core/widgets/ui_kit.dart';
 import '../../../data/repositories/location_reporter.dart';
 
@@ -22,10 +23,16 @@ class RiderMap extends StatelessWidget {
         text: 'موقعك هيظهر هنا أول ما تبقى متاح.',
       );
     }
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: SizedBox(
-        height: 220,
+    return Container(
+      height: 240,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(26),
+        boxShadow: Brand.shadow,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
         child: GoogleMap(
           key: ValueKey(destination),
           initialCameraPosition: CameraPosition(target: center, zoom: 15),
