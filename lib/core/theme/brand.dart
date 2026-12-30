@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 abstract final class Brand {
+  static const pink = Color(0xFFFF9EC4);
+  static const blush = Color(0xFFFFF0F6);
+  static const shadow = [
+    BoxShadow(color: Color(0x261557D6), blurRadius: 24, offset: Offset(0, 10)),
+  ];
   static const navy = Color(0xFF0A2A5E);
   static const blue = Color(0xFF1557D6);
   static const sky = Color(0xFF5BB8FF);

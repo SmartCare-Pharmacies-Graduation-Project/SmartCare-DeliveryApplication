@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/brand.dart';
+import 'motion.dart';
 
 /// Navy header with an eight-point star lattice, the app's visual signature.
 class PatternHeader extends StatelessWidget {
@@ -19,12 +20,17 @@ class PatternHeader extends StatelessWidget {
       ),
       child: CustomPaint(
         painter: const _StarLattice(),
-        child: SizedBox(
-          width: double.infinity,
-          child: DefaultTextStyle.merge(
-            style: const TextStyle(color: Colors.white),
-            child: Padding(padding: const EdgeInsets.all(20), child: child),
-          ),
+        child: Stack(
+          children: [
+            const Positioned.fill(child: FloatingOrbs()),
+            SizedBox(
+              width: double.infinity,
+              child: DefaultTextStyle.merge(
+                style: const TextStyle(color: Colors.white),
+                child: Padding(padding: const EdgeInsets.all(20), child: child),
+              ),
+            ),
+          ],
         ),
       ),
     ),
@@ -67,18 +73,21 @@ class Panel extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Card(
-    color: Colors.white,
-    elevation: 0,
-    margin: const EdgeInsets.only(bottom: 12),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(20),
-      side: const BorderSide(color: Brand.line),
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 16),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(24),
+      boxShadow: Brand.shadow,
     ),
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(padding: const EdgeInsets.all(16), child: child),
+    child: Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(24),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        splashColor: Brand.blush,
+        child: Padding(padding: const EdgeInsets.all(18), child: child),
+      ),
     ),
   );
 }

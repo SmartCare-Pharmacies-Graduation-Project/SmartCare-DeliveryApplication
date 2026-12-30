@@ -11,6 +11,7 @@ class DutyState {
   const DutyState({
     this.profile,
     this.position,
+    this.sentAt,
     this.busy = false,
     this.error,
     this.locationWarning,
@@ -19,6 +20,9 @@ class DutyState {
 
   final DriverProfile? profile;
   final Position? position;
+
+  /// When the server last accepted a GPS fix.
+  final DateTime? sentAt;
   final bool busy;
 
   /// Why the profile couldn't be loaded.
@@ -29,6 +33,7 @@ class DutyState {
   DutyState copyWith({
     DriverProfile? profile,
     Position? position,
+    DateTime? sentAt,
     bool? busy,
     String? Function()? error,
     String? Function()? locationWarning,
@@ -36,6 +41,7 @@ class DutyState {
   }) => DutyState(
     profile: profile ?? this.profile,
     position: position ?? this.position,
+    sentAt: sentAt ?? this.sentAt,
     busy: busy ?? this.busy,
     error: error != null ? error() : this.error,
     locationWarning: locationWarning != null
@@ -92,7 +98,13 @@ class DutyCubit extends Cubit<DutyState> {
     if (isClosed) return;
     result.fold(
       (f) => emit(state.copyWith(locationWarning: () => f.message)),
-      (p) => emit(state.copyWith(position: p, locationWarning: () => null)),
+      (p) => emit(
+        state.copyWith(
+          position: p,
+          sentAt: DateTime.now(),
+          locationWarning: () => null,
+        ),
+      ),
     );
   }
 
