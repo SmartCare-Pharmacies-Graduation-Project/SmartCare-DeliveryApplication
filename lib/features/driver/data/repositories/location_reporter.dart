@@ -20,7 +20,10 @@ class LocationReporter {
         position.latitude,
         position.longitude,
       );
-      return sent.fold(Left.new, (_) => Right(position));
+      return sent.fold<Either<AppFailure, Position>>(
+        Left.new,
+        (_) => Right(position),
+      );
     } catch (error) {
       return Left(AppFailure.from(error));
     }

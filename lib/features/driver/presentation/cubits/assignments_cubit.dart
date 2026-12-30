@@ -47,16 +47,15 @@ class AssignmentsState {
     bool? autoAccept,
     Notice? notice,
     int? changes,
-  }) =>
-      AssignmentsState(
-        items: items ?? this.items,
-        loading: loading ?? this.loading,
-        busyId: busyId != null ? busyId() : this.busyId,
-        error: error != null ? error() : this.error,
-        autoAccept: autoAccept ?? this.autoAccept,
-        notice: notice ?? this.notice,
-        changes: changes ?? this.changes,
-      );
+  }) => AssignmentsState(
+    items: items ?? this.items,
+    loading: loading ?? this.loading,
+    busyId: busyId != null ? busyId() : this.busyId,
+    error: error != null ? error() : this.error,
+    autoAccept: autoAccept ?? this.autoAccept,
+    notice: notice ?? this.notice,
+    changes: changes ?? this.changes,
+  );
 }
 
 /// Polls the rider's assignments (the API has no push yet) and runs actions.
@@ -65,8 +64,8 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
     this._repository,
     this._reporter, {
     FlutterSecureStorage storage = const FlutterSecureStorage(),
-  })  : _storage = storage,
-        super(const AssignmentsState()) {
+  }) : _storage = storage,
+       super(const AssignmentsState()) {
     _start();
   }
 
@@ -135,12 +134,14 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
         'وصلك عرض توصيل، رد عليه قبل ما الوقت يخلص.',
       );
     }
-    emit(state.copyWith(
-      items: items,
-      loading: false,
-      error: () => null,
-      notice: notice,
-    ));
+    emit(
+      state.copyWith(
+        items: items,
+        loading: false,
+        error: () => null,
+        notice: notice,
+      ),
+    );
     if (state.autoAccept) _acceptNext();
   }
 
@@ -161,7 +162,8 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
     }
   }
 
-  Future<bool> act(String id, DriverAction action, {String? note}) => _run(id, () async {
+  Future<bool> act(String id, DriverAction action, {String? note}) =>
+      _run(id, () async {
         if (action.needsFreshLocation) {
           final location = await _reporter.report();
           final failure = location.fold((f) => f, (_) => null);
@@ -171,24 +173,24 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
       });
 
   Future<bool> complete(String id, String code, double cash) => _run(
-        id,
-        () => _repository.complete(id, code, cash),
-        success: Notice(
-          DialogTone.success,
-          'تم التسليم',
-          'عاش! أرباح الطلب اتضافت لحسابك.',
-        ),
-      );
+    id,
+    () => _repository.complete(id, code, cash),
+    success: Notice(
+      DialogTone.success,
+      'تم التسليم',
+      'عاش! أرباح الطلب اتضافت لحسابك.',
+    ),
+  );
 
   Future<bool> fail(String id, FailureReason reason, String? note) => _run(
-        id,
-        () => _repository.fail(id, reason, note),
-        success: Notice(
-          DialogTone.warning,
-          'سجّلنا المشكلة',
-          'رجّع العبوة للصيدلية علشان يأكدوا استلامها.',
-        ),
-      );
+    id,
+    () => _repository.fail(id, reason, note),
+    success: Notice(
+      DialogTone.warning,
+      'سجّلنا المشكلة',
+      'رجّع العبوة للصيدلية علشان يأكدوا استلامها.',
+    ),
+  );
 
   Future<bool> _run(
     String id,
@@ -203,27 +205,28 @@ class AssignmentsCubit extends Cubit<AssignmentsState> {
     _revision++;
     final ok = result.fold(
       (f) {
-        emit(state.copyWith(
-          busyId: () => null,
-          notice: Notice.error(f.message),
-        ));
+        emit(
+          state.copyWith(busyId: () => null, notice: Notice.error(f.message)),
+        );
         return false;
       },
       (updated) {
         final keep = updated.status.isActive;
-        emit(state.copyWith(
-          busyId: () => null,
-          items: [
-            for (final a in state.items)
-              if (a.id != id) a else if (keep) updated,
-          ],
-          notice: success,
-          changes: state.changes + 1,
-        ));
+        emit(
+          state.copyWith(
+            busyId: () => null,
+            items: [
+              for (final a in state.items)
+                if (a.id != id) a else if (keep) updated,
+            ],
+            notice: success,
+            changes: state.changes + 1,
+          ),
+        );
         return true;
       },
     );
-    await refresh();
+    unawaited(refresh());
     return ok;
   }
 

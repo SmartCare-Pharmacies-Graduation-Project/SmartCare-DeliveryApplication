@@ -47,7 +47,8 @@ class ApiClient {
         options: Options(method: method),
       );
       final json = response.data;
-      if (json is! Map) return const Left(AppFailure('رد غير مفهوم من الخادم.'));
+      if (json is! Map)
+        return const Left(AppFailure('رد غير مفهوم من الخادم.'));
       if (json['succeeded'] != true) {
         return Left(
           AppFailure(
@@ -78,7 +79,8 @@ class ApiClient {
     ErrorInterceptorHandler handler,
   ) async {
     final request = error.requestOptions;
-    final isAuthCall = request.path.startsWith('api/auth/') &&
+    final isAuthCall =
+        request.path.startsWith('api/auth/') &&
         !request.path.endsWith('logout') &&
         !request.path.endsWith('change-password');
     if (error.response?.statusCode != 401 ||
@@ -88,8 +90,9 @@ class ApiClient {
     }
 
     // Refresh tokens rotate, so concurrent 401s must share one refresh call.
-    final refreshed = await (_refreshing ??=
-        _refresh().whenComplete(() => _refreshing = null));
+    final refreshed = await (_refreshing ??= _refresh().whenComplete(
+      () => _refreshing = null,
+    ));
     if (!refreshed) return handler.next(error);
 
     try {
@@ -119,6 +122,9 @@ class ApiClient {
       final status = error.response?.statusCode;
       // A network blip must not sign the rider out.
       return status == 400 || status == 401 ? _expire() : false;
+    } catch (_) {
+      // An unexpected body must still release the waiting requests.
+      return false;
     }
   }
 
