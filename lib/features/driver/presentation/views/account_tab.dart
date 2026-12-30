@@ -26,43 +26,40 @@ class AccountTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('حسابي')),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            BlocBuilder<DutyCubit, DutyState>(
-              builder: (_, state) => Panel(
-                child: ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.person)),
-                  title: Text(state.profile?.name ?? '...'),
-                  subtitle: Text(state.profile?.phone ?? ''),
-                ),
-              ),
+    appBar: AppBar(title: const Text('حسابي')),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        BlocBuilder<DutyCubit, DutyState>(
+          builder: (_, state) => Panel(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person)),
+              title: Text(state.profile?.name ?? '...'),
+              subtitle: Text(state.profile?.phone ?? ''),
             ),
-            BlocBuilder<AssignmentsCubit, AssignmentsState>(
-              builder: (context, state) => Panel(
-                child: SwitchListTile(
-                  title: const Text('قبول الطلبات تلقائياً'),
-                  subtitle: const Text('أي عرض يوصلك هيتقبل على طول'),
-                  value: state.autoAccept,
-                  onChanged: context.read<AssignmentsCubit>().setAutoAccept,
-                ),
-              ),
-            ),
-            Panel(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => const ChangePasswordScreen(),
-                ),
-              ),
-              child: const Text('تغيير كلمة المرور'),
-            ),
-            Panel(
-              onTap: () => _logout(context),
-              child: const Text('تسجيل الخروج'),
-            ),
-          ],
+          ),
         ),
-      );
+        BlocBuilder<AssignmentsCubit, AssignmentsState>(
+          builder: (context, state) => Panel(
+            child: SwitchListTile(
+              title: const Text('قبول الطلبات تلقائياً'),
+              subtitle: const Text('أي عرض يوصلك هيتقبل على طول'),
+              value: state.autoAccept,
+              onChanged: context.read<AssignmentsCubit>().setAutoAccept,
+            ),
+          ),
+        ),
+        Panel(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => const ChangePasswordScreen(),
+            ),
+          ),
+          child: const Text('تغيير كلمة المرور'),
+        ),
+        Panel(onTap: () => _logout(context), child: const Text('تسجيل الخروج')),
+      ],
+    ),
+  );
 }

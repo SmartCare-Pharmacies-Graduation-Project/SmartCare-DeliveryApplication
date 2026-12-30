@@ -15,9 +15,9 @@ enum AssignmentStatus {
   bool get isActive => index <= arrivedAtCustomer.index;
 
   static AssignmentStatus parse(String? value) => values.firstWhere(
-        (s) => s.name.toLowerCase() == value?.toLowerCase(),
-        orElse: () => closed,
-      );
+    (s) => s.name.toLowerCase() == value?.toLowerCase(),
+    orElse: () => closed,
+  );
 }
 
 /// Values match the backend `DriverAction` route segment.

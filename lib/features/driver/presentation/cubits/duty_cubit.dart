@@ -33,16 +33,16 @@ class DutyState {
     String? Function()? error,
     String? Function()? locationWarning,
     Notice? notice,
-  }) =>
-      DutyState(
-        profile: profile ?? this.profile,
-        position: position ?? this.position,
-        busy: busy ?? this.busy,
-        error: error != null ? error() : this.error,
-        locationWarning:
-            locationWarning != null ? locationWarning() : this.locationWarning,
-        notice: notice ?? this.notice,
-      );
+  }) => DutyState(
+    profile: profile ?? this.profile,
+    position: position ?? this.position,
+    busy: busy ?? this.busy,
+    error: error != null ? error() : this.error,
+    locationWarning: locationWarning != null
+        ? locationWarning()
+        : this.locationWarning,
+    notice: notice ?? this.notice,
+  );
 }
 
 /// Owns the rider's shift and keeps the server's GPS fix fresh while on duty.

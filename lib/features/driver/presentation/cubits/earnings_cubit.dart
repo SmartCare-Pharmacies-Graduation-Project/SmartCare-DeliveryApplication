@@ -31,7 +31,7 @@ class EarningsState {
 
 class EarningsCubit extends Cubit<EarningsState> {
   EarningsCubit(this._repository)
-      : super(const EarningsState(EarningsRange.today));
+    : super(const EarningsState(EarningsRange.today));
 
   final DriverRepository _repository;
 
@@ -41,9 +41,11 @@ class EarningsCubit extends Cubit<EarningsState> {
     final now = DateTime.now();
     final result = await _repository.earnings(selected.startFrom(now), now);
     if (isClosed || state.range != selected) return;
-    emit(result.fold(
-      (f) => EarningsState(selected, error: f.message),
-      (data) => EarningsState(selected, data: data),
-    ));
+    emit(
+      result.fold(
+        (f) => EarningsState(selected, error: f.message),
+        (data) => EarningsState(selected, data: data),
+      ),
+    );
   }
 }

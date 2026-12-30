@@ -24,18 +24,18 @@ class DriverProfile {
   final double cashLimit;
 
   factory DriverProfile.fromJson(Map<dynamic, dynamic> json) => DriverProfile(
-        name: json['name'] as String? ?? '',
-        phone: json['phone'] as String?,
-        shift: switch (json['shift']) {
-          'Online' => ShiftStatus.online,
-          'OnBreak' => ShiftStatus.onBreak,
-          _ => ShiftStatus.offline,
-        },
-        isSuspended: json['isSuspended'] as bool? ?? false,
-        suspensionReason: json['suspensionReason'] as String?,
-        activeOrders: json['activeOrders'] as int? ?? 0,
-        maxActiveOrders: json['maxActiveOrders'] as int? ?? 0,
-        cashInHand: (json['cashInHand'] as num? ?? 0).toDouble(),
-        cashLimit: (json['cashLimit'] as num? ?? 0).toDouble(),
-      );
+    name: json['name'] as String? ?? '',
+    phone: json['phone'] as String?,
+    shift: switch (json['shift']) {
+      'Online' => ShiftStatus.online,
+      'OnBreak' => ShiftStatus.onBreak,
+      _ => ShiftStatus.offline,
+    },
+    isSuspended: json['isSuspended'] as bool? ?? false,
+    suspensionReason: json['suspensionReason'] as String?,
+    activeOrders: json['activeOrders'] as int? ?? 0,
+    maxActiveOrders: json['maxActiveOrders'] as int? ?? 0,
+    cashInHand: (json['cashInHand'] as num? ?? 0).toDouble(),
+    cashLimit: (json['cashLimit'] as num? ?? 0).toDouble(),
+  );
 }

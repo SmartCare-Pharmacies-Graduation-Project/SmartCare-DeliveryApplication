@@ -1,6 +1,14 @@
 import 'package:dio/dio.dart';
 
-enum FailureKind { network, timeout, unauthorized, rejected, conflict, server, unknown }
+enum FailureKind {
+  network,
+  timeout,
+  unauthorized,
+  rejected,
+  conflict,
+  server,
+  unknown,
+}
 
 /// The single error type that crosses layers. [message] is ready to show (Arabic).
 class AppFailure implements Exception {
@@ -49,10 +57,16 @@ class AppFailure implements Exception {
     }
 
     if (status >= 500) {
-      return const AppFailure('في مشكلة في الخادم، حاول بعد شوية.', FailureKind.server);
+      return const AppFailure(
+        'في مشكلة في الخادم، حاول بعد شوية.',
+        FailureKind.server,
+      );
     }
     if (status == 429) {
-      return const AppFailure('طلبات كتير ورا بعض. استنى دقيقة.', FailureKind.rejected);
+      return const AppFailure(
+        'طلبات كتير ورا بعض. استنى دقيقة.',
+        FailureKind.rejected,
+      );
     }
     final kind = switch (status) {
       401 => FailureKind.unauthorized,
@@ -71,12 +85,14 @@ class AppFailure implements Exception {
     'user not found': 'مفيش حساب بالبريد ده.',
     'driver not found': 'الحساب ده مش مسجل كمندوب توصيل.',
     'suspended drivers': 'حسابك موقوف حالياً. تواصل مع الإدارة.',
-    'before going offline': 'خلّص طلباتك الحالية أو اتركها قبل الخروج من الخدمة.',
+    'before going offline':
+        'خلّص طلباتك الحالية أو اتركها قبل الخروج من الخدمة.',
     'only online drivers': 'لازم تكون متاح علشان تاخد استراحة.',
     'must be online': 'لازم تكون متاح علشان تقبل الطلبات.',
     'offer has expired': 'انتهى وقت العرض.',
     'location is out of date': 'موقعك قديم. تأكد إن الـ GPS شغال وحاول تاني.',
-    'close enough to the pharmacy': 'لسه بعيد عن الصيدلية. قرّب أكتر (٢٠٠ متر).',
+    'close enough to the pharmacy':
+        'لسه بعيد عن الصيدلية. قرّب أكتر (٢٠٠ متر).',
     'close enough to the customer': 'لسه بعيد عن العميل. قرّب أكتر (٢٠٠ متر).',
     'wrong delivery code': 'كود الاستلام غلط. اطلبه من العميل تاني.',
     'too many wrong codes': 'محاولات كتير غلط. تواصل مع الدعم لفتح الطلب.',

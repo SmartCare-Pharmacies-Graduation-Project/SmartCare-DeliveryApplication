@@ -18,36 +18,35 @@ class JourneySteps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          spacing: 8,
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(
+      spacing: 8,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                for (var i = 0; i < _icons.length; i++) ...[
-                  if (i > 0)
-                    Expanded(
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 500),
-                        height: 4,
-                        color: i < status.index ? Brand.blue : Brand.line,
-                      ),
-                    ),
-                  AnimatedContainer(
+            for (var i = 0; i < _icons.length; i++) ...[
+              if (i > 0)
+                Expanded(
+                  child: AnimatedContainer(
                     duration: const Duration(milliseconds: 500),
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i < status.index ? Brand.blue : Brand.line,
-                    ),
-                    child: Icon(_icons[i], color: Colors.white, size: 20),
+                    height: 4,
+                    color: i < status.index ? Brand.blue : Brand.line,
                   ),
-                ],
-              ],
-            ),
-            Text(status.label,
-                style: const TextStyle(fontWeight: FontWeight.w700)),
+                ),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 500),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: i < status.index ? Brand.blue : Brand.line,
+                ),
+                child: Icon(_icons[i], color: Colors.white, size: 20),
+              ),
+            ],
           ],
         ),
-      );
+        Text(status.label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ],
+    ),
+  );
 }

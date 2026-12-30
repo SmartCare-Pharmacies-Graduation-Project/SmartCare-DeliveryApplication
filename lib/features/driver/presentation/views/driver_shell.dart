@@ -41,69 +41,64 @@ class _DriverShellState extends State<DriverShell> with WidgetsBindingObserver {
   }
 
   void _show(Notice notice) => showAppDialog(
-        context,
-        tone: notice.tone,
-        title: notice.title,
-        message: notice.message,
-      );
+    context,
+    tone: notice.tone,
+    title: notice.title,
+    message: notice.message,
+  );
 
   @override
   Widget build(BuildContext context) => MultiBlocListener(
-        listeners: [
-          BlocListener<DutyCubit, DutyState>(
-            listenWhen: (a, b) => a.notice != b.notice,
-            listener: (_, state) => _show(state.notice!),
+    listeners: [
+      BlocListener<DutyCubit, DutyState>(
+        listenWhen: (a, b) => a.notice != b.notice,
+        listener: (_, state) => _show(state.notice!),
+      ),
+      BlocListener<AssignmentsCubit, AssignmentsState>(
+        listenWhen: (a, b) => a.notice != b.notice,
+        listener: (_, state) => _show(state.notice!),
+      ),
+      BlocListener<AssignmentsCubit, AssignmentsState>(
+        listenWhen: (a, b) => a.changes != b.changes,
+        listener: (context, _) => context.read<DutyCubit>().refresh(),
+      ),
+    ],
+    child: Scaffold(
+      body: IndexedStack(
+        index: _tab,
+        children: const [HomeTab(), OrdersTab(), EarningsTab(), AccountTab()],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        backgroundColor: Colors.white,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: [
+          const NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'الرئيسية',
           ),
-          BlocListener<AssignmentsCubit, AssignmentsState>(
-            listenWhen: (a, b) => a.notice != b.notice,
-            listener: (_, state) => _show(state.notice!),
+          NavigationDestination(
+            icon: BlocSelector<AssignmentsCubit, AssignmentsState, int>(
+              selector: (s) => s.items.length,
+              builder: (_, count) => Badge.count(
+                count: count,
+                isLabelVisible: count > 0,
+                child: const Icon(Icons.delivery_dining_rounded),
+              ),
+            ),
+            label: 'الطلبات',
           ),
-          BlocListener<AssignmentsCubit, AssignmentsState>(
-            listenWhen: (a, b) => a.changes != b.changes,
-            listener: (context, _) => context.read<DutyCubit>().refresh(),
+          const NavigationDestination(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            label: 'الأرباح',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded),
+            label: 'حسابي',
           ),
         ],
-        child: Scaffold(
-          body: IndexedStack(
-            index: _tab,
-            children: const [
-              HomeTab(),
-              OrdersTab(),
-              EarningsTab(),
-              AccountTab(),
-            ],
-          ),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _tab,
-            backgroundColor: Colors.white,
-            onDestinationSelected: (i) => setState(() => _tab = i),
-            destinations: [
-              const NavigationDestination(
-                icon: Icon(Icons.home_outlined),
-                selectedIcon: Icon(Icons.home_rounded),
-                label: 'الرئيسية',
-              ),
-              NavigationDestination(
-                icon: BlocSelector<AssignmentsCubit, AssignmentsState, int>(
-                  selector: (s) => s.items.length,
-                  builder: (_, count) => Badge.count(
-                    count: count,
-                    isLabelVisible: count > 0,
-                    child: const Icon(Icons.delivery_dining_rounded),
-                  ),
-                ),
-                label: 'الطلبات',
-              ),
-              const NavigationDestination(
-                icon: Icon(Icons.account_balance_wallet_outlined),
-                label: 'الأرباح',
-              ),
-              const NavigationDestination(
-                icon: Icon(Icons.person_outline_rounded),
-                label: 'حسابي',
-              ),
-            ],
-          ),
-        ),
-      );
+      ),
+    ),
+  );
 }

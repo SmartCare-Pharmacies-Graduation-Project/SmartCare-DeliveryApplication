@@ -16,12 +16,14 @@ class SessionState {
 
 class SessionCubit extends Cubit<SessionState> {
   SessionCubit(this._repository)
-      : super(const SessionState(SessionStatus.checking)) {
+    : super(const SessionState(SessionStatus.checking)) {
     _expiry = _repository.sessionExpired.listen((_) {
-      emit(const SessionState(
-        SessionStatus.signedOut,
-        error: 'انتهت الجلسة، سجّل دخول من جديد.',
-      ));
+      emit(
+        const SessionState(
+          SessionStatus.signedOut,
+          error: 'انتهت الجلسة، سجّل دخول من جديد.',
+        ),
+      );
     });
     _restore();
   }
@@ -36,18 +38,20 @@ class SessionCubit extends Cubit<SessionState> {
     } catch (_) {
       // Unreadable secure storage means the rider has to sign in again.
     }
-    emit(SessionState(
-      signedIn ? SessionStatus.signedIn : SessionStatus.signedOut,
-    ));
+    emit(
+      SessionState(signedIn ? SessionStatus.signedIn : SessionStatus.signedOut),
+    );
   }
 
   Future<void> login(String email, String password) async {
     emit(const SessionState(SessionStatus.signedOut, busy: true));
     final result = await _repository.login(email.trim(), password);
-    emit(result.fold(
-      (f) => SessionState(SessionStatus.signedOut, error: f.message),
-      (_) => const SessionState(SessionStatus.signedIn),
-    ));
+    emit(
+      result.fold(
+        (f) => SessionState(SessionStatus.signedOut, error: f.message),
+        (_) => const SessionState(SessionStatus.signedIn),
+      ),
+    );
   }
 
   Future<void> logout() async {

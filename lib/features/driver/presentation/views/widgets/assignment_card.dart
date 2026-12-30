@@ -28,27 +28,35 @@ class AssignmentCard extends StatelessWidget {
       onTap: offered
           ? null
           : () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => AssignmentScreen(id: a.id),
-                ),
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => AssignmentScreen(id: a.id),
               ),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('${a.status.label}  #${a.shortOrderId}',
-              style: const TextStyle(
-                  color: Brand.blue, fontWeight: FontWeight.w700)),
+          Text(
+            '${a.status.label}  #${a.shortOrderId}',
+            style: const TextStyle(
+              color: Brand.blue,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 8),
-          Text(a.store.name ?? 'الصيدلية',
-              style: const TextStyle(fontSize: 17)),
+          Text(
+            a.store.name ?? 'الصيدلية',
+            style: const TextStyle(fontSize: 17),
+          ),
           if (a.store.address != null)
             Text(a.store.address!, style: const TextStyle(color: Brand.muted)),
           const Divider(height: 24),
           LabelValue('ربحك', money(a.earning)),
           LabelValue('المسافة', km(a.distanceKm)),
-          LabelValue('تحصيل كاش',
-              a.cashToCollect > 0 ? money(a.cashToCollect) : 'مدفوع'),
+          LabelValue(
+            'تحصيل كاش',
+            a.cashToCollect > 0 ? money(a.cashToCollect) : 'مدفوع',
+          ),
           if (offered) ...[
             const SizedBox(height: 8),
             OfferCountdown(expiresAt: a.offerExpiresAt),

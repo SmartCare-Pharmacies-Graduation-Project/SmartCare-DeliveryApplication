@@ -21,18 +21,18 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) => TextFormField(
-        controller: widget.controller,
-        obscureText: _hidden,
-        textDirection: TextDirection.ltr,
-        validator: widget.validator,
-        decoration: InputDecoration(
-          labelText: widget.label,
-          prefixIcon: const Icon(Icons.lock_outline_rounded),
-          suffixIcon: IconButton(
-            tooltip: _hidden ? 'إظهار' : 'إخفاء',
-            icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
-            onPressed: () => setState(() => _hidden = !_hidden),
-          ),
-        ),
-      );
+    controller: widget.controller,
+    obscureText: _hidden,
+    textDirection: TextDirection.ltr,
+    validator: widget.validator,
+    decoration: InputDecoration(
+      labelText: widget.label,
+      prefixIcon: const Icon(Icons.lock_outline_rounded),
+      suffixIcon: IconButton(
+        tooltip: _hidden ? 'إظهار' : 'إخفاء',
+        icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
+        onPressed: () => setState(() => _hidden = !_hidden),
+      ),
+    ),
+  );
 }

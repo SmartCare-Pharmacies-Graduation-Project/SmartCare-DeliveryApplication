@@ -44,106 +44,111 @@ class AssignmentScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocConsumer<AssignmentsCubit, AssignmentsState>(
-        listenWhen: (a, b) => a.byId(id) != null && b.byId(id) == null,
-        // Removes this route even when a dialog is stacked above it.
-        listener: (context, _) {
-          final route = ModalRoute.of(context);
-          if (route != null) Navigator.of(context).removeRoute(route);
-        },
-        builder: (context, state) {
-          final a = state.byId(id);
-          if (a == null) return const Scaffold();
-          final toStore = a.status.index < AssignmentStatus.pickedUp.index;
-          final target = toStore ? a.store : a.customer;
-          final busy = state.busyId == id;
-          return Scaffold(
-            appBar: AppBar(title: Text('طلب #${a.shortOrderId}')),
-            body: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                JourneySteps(status: a.status),
-                if (target.hasPosition)
-                  BlocBuilder<DutyCubit, DutyState>(
-                    builder: (_, duty) => RiderMap(
-                      position: duty.position,
-                      destination:
-                          LatLng(target.latitude!, target.longitude!),
+  Widget build(
+    BuildContext context,
+  ) => BlocConsumer<AssignmentsCubit, AssignmentsState>(
+    listenWhen: (a, b) => a.byId(id) != null && b.byId(id) == null,
+    // Removes this route even when a dialog is stacked above it.
+    listener: (context, _) {
+      final route = ModalRoute.of(context);
+      if (route != null) Navigator.of(context).removeRoute(route);
+    },
+    builder: (context, state) {
+      final a = state.byId(id);
+      if (a == null) return const Scaffold();
+      final toStore = a.status.index < AssignmentStatus.pickedUp.index;
+      final target = toStore ? a.store : a.customer;
+      final busy = state.busyId == id;
+      return Scaffold(
+        appBar: AppBar(title: Text('طلب #${a.shortOrderId}')),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            JourneySteps(status: a.status),
+            if (target.hasPosition)
+              BlocBuilder<DutyCubit, DutyState>(
+                builder: (_, duty) => RiderMap(
+                  position: duty.position,
+                  destination: LatLng(target.latitude!, target.longitude!),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Panel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  Text(
+                    target.name ?? (toStore ? 'الصيدلية' : 'العميل'),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                const SizedBox(height: 12),
-                Panel(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 8,
+                  if (target.address != null) Text(target.address!),
+                  if (!toStore && a.addressNotes != null)
+                    Text(
+                      a.addressNotes!,
+                      style: const TextStyle(color: Brand.muted),
+                    ),
+                  Row(
+                    spacing: 12,
                     children: [
-                      Text(target.name ?? (toStore ? 'الصيدلية' : 'العميل'),
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w700)),
-                      if (target.address != null) Text(target.address!),
-                      if (!toStore && a.addressNotes != null)
-                        Text(a.addressNotes!,
-                            style: const TextStyle(color: Brand.muted)),
-                      Row(
-                        spacing: 12,
-                        children: [
-                          if (target.hasPosition)
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                icon: const Icon(Icons.navigation_rounded),
-                                label: const Text('الاتجاهات'),
-                                onPressed: () => _open(
-                                  context,
-                                  Launcher.directions(
-                                      target.latitude!, target.longitude!),
-                                ),
+                      if (target.hasPosition)
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.navigation_rounded),
+                            label: const Text('الاتجاهات'),
+                            onPressed: () => _open(
+                              context,
+                              Launcher.directions(
+                                target.latitude!,
+                                target.longitude!,
                               ),
                             ),
-                          if (!toStore && a.customerPhone != null)
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                icon: const Icon(Icons.call_rounded),
-                                label: const Text('اتصال'),
-                                onPressed: () => _open(
-                                  context,
-                                  Launcher.call(a.customerPhone!),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
+                          ),
+                        ),
+                      if (!toStore && a.customerPhone != null)
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            icon: const Icon(Icons.call_rounded),
+                            label: const Text('اتصال'),
+                            onPressed: () =>
+                                _open(context, Launcher.call(a.customerPhone!)),
+                          ),
+                        ),
                     ],
                   ),
-                ),
-                Panel(
-                  child: Column(
-                    children: [
-                      for (final item in a.items)
-                        LabelValue(item.name, '× ${item.quantity}'),
-                      const Divider(),
-                      LabelValue('تحصيل كاش', money(a.cashToCollect)),
-                      LabelValue('ربحك', money(a.earning)),
-                    ],
-                  ),
-                ),
-                _NextStep(assignment: a, busy: busy),
-                if (a.status.index <= AssignmentStatus.arrivedAtStore.index)
-                  TextButton(
-                    onPressed: busy ? null : () => _release(context),
-                    child: const Text('مش هقدر أكمل الطلب'),
-                  )
-                else
-                  TextButton(
-                    onPressed:
-                        busy ? null : () => showFailureSheet(context, id),
-                    child: const Text('في مشكلة في التسليم'),
-                  ),
-              ],
+                ],
+              ),
             ),
-          );
-        },
+            Panel(
+              child: Column(
+                children: [
+                  for (final item in a.items)
+                    LabelValue(item.name, '× ${item.quantity}'),
+                  const Divider(),
+                  LabelValue('تحصيل كاش', money(a.cashToCollect)),
+                  LabelValue('ربحك', money(a.earning)),
+                ],
+              ),
+            ),
+            _NextStep(assignment: a, busy: busy),
+            if (a.status.index <= AssignmentStatus.arrivedAtStore.index)
+              TextButton(
+                onPressed: busy ? null : () => _release(context),
+                child: const Text('مش هقدر أكمل الطلب'),
+              )
+            else
+              TextButton(
+                onPressed: busy ? null : () => showFailureSheet(context, id),
+                child: const Text('في مشكلة في التسليم'),
+              ),
+          ],
+        ),
       );
+    },
+  );
 }
 
 class _NextStep extends StatelessWidget {
@@ -156,17 +161,17 @@ class _NextStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final (label, action) = switch (assignment.status) {
       AssignmentStatus.accepted => (
-          'وصلت الصيدلية',
-          DriverAction.arrivedAtStore,
-        ),
+        'وصلت الصيدلية',
+        DriverAction.arrivedAtStore,
+      ),
       AssignmentStatus.arrivedAtStore => (
-          'استلمت الطلب',
-          DriverAction.pickedUp,
-        ),
+        'استلمت الطلب',
+        DriverAction.pickedUp,
+      ),
       AssignmentStatus.pickedUp => (
-          'وصلت للعميل',
-          DriverAction.arrivedAtCustomer,
-        ),
+        'وصلت للعميل',
+        DriverAction.arrivedAtCustomer,
+      ),
       _ => ('تسليم الطلب', null),
     };
     return BusyButton(

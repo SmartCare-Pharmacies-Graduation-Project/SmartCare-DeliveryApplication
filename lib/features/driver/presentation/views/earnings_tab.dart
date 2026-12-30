@@ -37,7 +37,9 @@ class EarningsTab extends StatelessWidget {
                     const SizedBox(height: 16),
                     if (state.error != null)
                       EmptyState(
-                          icon: Icons.cloud_off_rounded, text: state.error!)
+                        icon: Icons.cloud_off_rounded,
+                        text: state.error!,
+                      )
                     else if (data == null)
                       const Center(child: CircularProgressIndicator())
                     else ...[
@@ -51,7 +53,9 @@ class EarningsTab extends StatelessWidget {
                               builder: (_, value, _) => Text(
                                 money(value),
                                 style: const TextStyle(
-                                    fontSize: 32, fontWeight: FontWeight.w700),
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],
@@ -62,8 +66,7 @@ class EarningsTab extends StatelessWidget {
                         child: Column(
                           children: [
                             LabelValue('عدد التوصيلات', '${data.deliveries}'),
-                            LabelValue(
-                                'كاش حصّلته', money(data.cashCollected)),
+                            LabelValue('كاش حصّلته', money(data.cashCollected)),
                             LabelValue('المسافة', km(data.distanceKm)),
                           ],
                         ),

@@ -43,7 +43,8 @@ Future<bool> showAppDialog(
         tween: Tween(begin: still ? 1 : 0, end: 1),
         duration: const Duration(milliseconds: 600),
         curve: Curves.elasticOut,
-        builder: (_, value, child) => Transform.scale(scale: value, child: child),
+        builder: (_, value, child) =>
+            Transform.scale(scale: value, child: child),
         child: CircleAvatar(
           radius: 34,
           backgroundColor: tone.color.withValues(alpha: 0.12),

@@ -28,30 +28,28 @@ class PasswordCubit extends Cubit<PasswordState> {
   final SessionRepository _repository;
 
   Future<void> sendCode(String email) => _run(
-        _repository.sendResetCode(email.trim()),
-        next: ResetStep.code,
-        email: email.trim(),
-      );
+    _repository.sendResetCode(email.trim()),
+    next: ResetStep.code,
+    email: email.trim(),
+  );
 
   Future<void> resend() => _run(
-        _repository.resendResetCode(state.email),
-        info: 'بعتنا كود جديد على بريدك.',
-      );
+    _repository.resendResetCode(state.email),
+    info: 'بعتنا كود جديد على بريدك.',
+  );
 
   Future<void> confirm(String code) => _run(
-        _repository.confirmResetCode(state.email, code.trim()),
-        next: ResetStep.password,
-      );
+    _repository.confirmResetCode(state.email, code.trim()),
+    next: ResetStep.password,
+  );
 
   Future<void> reset(String password) => _run(
-        _repository.resetPassword(state.email, password),
-        next: ResetStep.done,
-      );
+    _repository.resetPassword(state.email, password),
+    next: ResetStep.done,
+  );
 
-  Future<void> change(String current, String password) => _run(
-        _repository.changePassword(current, password),
-        next: ResetStep.done,
-      );
+  Future<void> change(String current, String password) =>
+      _run(_repository.changePassword(current, password), next: ResetStep.done);
 
   Future<void> _run(
     Future<Either<AppFailure, Unit>> call, {
@@ -64,9 +62,11 @@ class PasswordCubit extends Cubit<PasswordState> {
     emit(PasswordState(step: step, email: address, busy: true));
     final result = await call;
     if (isClosed) return;
-    emit(result.fold(
-      (f) => PasswordState(step: step, email: address, error: f.message),
-      (_) => PasswordState(step: next ?? step, email: address, info: info),
-    ));
+    emit(
+      result.fold(
+        (f) => PasswordState(step: step, email: address, error: f.message),
+        (_) => PasswordState(step: next ?? step, email: address, info: info),
+      ),
+    );
   }
 }

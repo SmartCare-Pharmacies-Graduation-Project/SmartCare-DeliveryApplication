@@ -13,10 +13,8 @@ Future<void> showCompletionSheet(BuildContext context, Assignment assignment) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => BlocProvider.value(
-      value: cubit,
-      child: _CompletionForm(assignment),
-    ),
+    builder: (_) =>
+        BlocProvider.value(value: cubit, child: _CompletionForm(assignment)),
   );
 }
 
@@ -43,9 +41,11 @@ class _CompletionFormState extends State<_CompletionForm> {
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     final a = widget.assignment;
-    final done = await context
-        .read<AssignmentsCubit>()
-        .complete(a.id, _code.text, a.cashToCollect);
+    final done = await context.read<AssignmentsCubit>().complete(
+      a.id,
+      _code.text,
+      a.cashToCollect,
+    );
     if (done && mounted) {
       // The success dialog may be on top, so remove this sheet specifically.
       final route = ModalRoute.of(context);
@@ -58,7 +58,11 @@ class _CompletionFormState extends State<_CompletionForm> {
     final cash = widget.assignment.cashToCollect;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          24, 0, 24, MediaQuery.viewInsetsOf(context).bottom + 24),
+        24,
+        0,
+        24,
+        MediaQuery.viewInsetsOf(context).bottom + 24,
+      ),
       child: Form(
         key: _form,
         child: Column(
@@ -77,8 +81,7 @@ class _CompletionFormState extends State<_CompletionForm> {
                 FilteringTextInputFormatter.digitsOnly,
                 LengthLimitingTextInputFormatter(6),
               ],
-              validator: (v) =>
-                  v?.length == 6 ? null : 'الكود مكون من ٦ أرقام',
+              validator: (v) => v?.length == 6 ? null : 'الكود مكون من ٦ أرقام',
             ),
             if (cash > 0)
               CheckboxListTile(

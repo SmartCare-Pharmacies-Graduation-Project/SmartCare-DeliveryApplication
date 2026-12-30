@@ -14,9 +14,9 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (context) => PasswordCubit(context.read<SessionRepository>()),
-        child: const _ChangeForm(),
-      );
+    create: (context) => PasswordCubit(context.read<SessionRepository>()),
+    child: const _ChangeForm(),
+  );
 }
 
 class _ChangeForm extends StatefulWidget {
@@ -54,39 +54,37 @@ class _ChangeFormState extends State<_ChangeForm> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('تغيير كلمة المرور')),
-        body: BlocConsumer<PasswordCubit, PasswordState>(
-          listener: _onState,
-          builder: (context, state) => Form(
-            key: _form,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                PasswordField(
-                  controller: _current,
-                  label: 'كلمة المرور الحالية',
-                  validator: Validators.required,
-                ),
-                const SizedBox(height: 16),
-                PasswordField(
-                  controller: _next,
-                  label: 'كلمة المرور الجديدة',
-                  validator: Validators.newPassword,
-                ),
-                const SizedBox(height: 20),
-                BusyButton(
-                  label: 'حفظ',
-                  busy: state.busy,
-                  onPressed: () {
-                    if (!_form.currentState!.validate()) return;
-                    context
-                        .read<PasswordCubit>()
-                        .change(_current.text, _next.text);
-                  },
-                ),
-              ],
+    appBar: AppBar(title: const Text('تغيير كلمة المرور')),
+    body: BlocConsumer<PasswordCubit, PasswordState>(
+      listener: _onState,
+      builder: (context, state) => Form(
+        key: _form,
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            PasswordField(
+              controller: _current,
+              label: 'كلمة المرور الحالية',
+              validator: Validators.required,
             ),
-          ),
+            const SizedBox(height: 16),
+            PasswordField(
+              controller: _next,
+              label: 'كلمة المرور الجديدة',
+              validator: Validators.newPassword,
+            ),
+            const SizedBox(height: 20),
+            BusyButton(
+              label: 'حفظ',
+              busy: state.busy,
+              onPressed: () {
+                if (!_form.currentState!.validate()) return;
+                context.read<PasswordCubit>().change(_current.text, _next.text);
+              },
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

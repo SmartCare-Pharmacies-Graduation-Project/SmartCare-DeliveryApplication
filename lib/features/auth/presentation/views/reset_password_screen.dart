@@ -14,9 +14,9 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (context) => PasswordCubit(context.read<SessionRepository>()),
-        child: const _ResetForm(),
-      );
+    create: (context) => PasswordCubit(context.read<SessionRepository>()),
+    child: const _ResetForm(),
+  );
 }
 
 class _ResetForm extends StatefulWidget {
@@ -70,65 +70,65 @@ class _ResetFormState extends State<_ResetForm> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('استرجاع كلمة المرور')),
-        body: BlocConsumer<PasswordCubit, PasswordState>(
-          listener: _onState,
-          builder: (context, state) => Form(
-            key: _form,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  child: switch (state.step) {
-                    ResetStep.email => TextFormField(
-                        key: const ValueKey('email'),
-                        controller: _email,
-                        keyboardType: TextInputType.emailAddress,
-                        textDirection: TextDirection.ltr,
-                        validator: Validators.email,
-                        decoration: const InputDecoration(
-                          labelText: 'البريد الإلكتروني',
-                        ),
-                      ),
-                    ResetStep.code => TextFormField(
-                        key: const ValueKey('code'),
-                        controller: _code,
-                        keyboardType: TextInputType.number,
-                        textDirection: TextDirection.ltr,
-                        validator: Validators.required,
-                        decoration: InputDecoration(
-                          labelText: 'الكود المرسل إلى ${state.email}',
-                        ),
-                      ),
-                    _ => PasswordField(
-                        key: const ValueKey('password'),
-                        controller: _password,
-                        label: 'كلمة المرور الجديدة',
-                        validator: Validators.newPassword,
-                      ),
-                  },
-                ),
-                const SizedBox(height: 20),
-                BusyButton(
-                  label: switch (state.step) {
-                    ResetStep.email => 'ابعت الكود',
-                    ResetStep.code => 'تأكيد الكود',
-                    _ => 'حفظ كلمة المرور',
-                  },
-                  busy: state.busy,
-                  onPressed: () => _submit(state),
-                ),
-                if (state.step == ResetStep.code)
-                  TextButton(
-                    onPressed: state.busy
-                        ? null
-                        : context.read<PasswordCubit>().resend,
-                    child: const Text('إعادة إرسال الكود'),
+    appBar: AppBar(title: const Text('استرجاع كلمة المرور')),
+    body: BlocConsumer<PasswordCubit, PasswordState>(
+      listener: _onState,
+      builder: (context, state) => Form(
+        key: _form,
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: switch (state.step) {
+                ResetStep.email => TextFormField(
+                  key: const ValueKey('email'),
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  textDirection: TextDirection.ltr,
+                  validator: Validators.email,
+                  decoration: const InputDecoration(
+                    labelText: 'البريد الإلكتروني',
                   ),
-              ],
+                ),
+                ResetStep.code => TextFormField(
+                  key: const ValueKey('code'),
+                  controller: _code,
+                  keyboardType: TextInputType.number,
+                  textDirection: TextDirection.ltr,
+                  validator: Validators.required,
+                  decoration: InputDecoration(
+                    labelText: 'الكود المرسل إلى ${state.email}',
+                  ),
+                ),
+                _ => PasswordField(
+                  key: const ValueKey('password'),
+                  controller: _password,
+                  label: 'كلمة المرور الجديدة',
+                  validator: Validators.newPassword,
+                ),
+              },
             ),
-          ),
+            const SizedBox(height: 20),
+            BusyButton(
+              label: switch (state.step) {
+                ResetStep.email => 'ابعت الكود',
+                ResetStep.code => 'تأكيد الكود',
+                _ => 'حفظ كلمة المرور',
+              },
+              busy: state.busy,
+              onPressed: () => _submit(state),
+            ),
+            if (state.step == ResetStep.code)
+              TextButton(
+                onPressed: state.busy
+                    ? null
+                    : context.read<PasswordCubit>().resend,
+                child: const Text('إعادة إرسال الكود'),
+              ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

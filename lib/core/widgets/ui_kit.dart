@@ -12,23 +12,23 @@ class PatternHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [Brand.navy, Brand.blue]),
-          ),
-          child: CustomPaint(
-            painter: const _StarLattice(),
-            child: SizedBox(
-              width: double.infinity,
-              child: DefaultTextStyle.merge(
-                style: const TextStyle(color: Colors.white),
-                child: Padding(padding: const EdgeInsets.all(20), child: child),
-              ),
-            ),
+    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(colors: [Brand.navy, Brand.blue]),
+      ),
+      child: CustomPaint(
+        painter: const _StarLattice(),
+        child: SizedBox(
+          width: double.infinity,
+          child: DefaultTextStyle.merge(
+            style: const TextStyle(color: Colors.white),
+            child: Padding(padding: const EdgeInsets.all(20), child: child),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _StarLattice extends CustomPainter {
@@ -68,19 +68,19 @@ class Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        color: Colors.white,
-        elevation: 0,
-        margin: const EdgeInsets.only(bottom: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: Brand.line),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: const EdgeInsets.all(16), child: child),
-        ),
-      );
+    color: Colors.white,
+    elevation: 0,
+    margin: const EdgeInsets.only(bottom: 12),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(20),
+      side: const BorderSide(color: Brand.line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(padding: const EdgeInsets.all(16), child: child),
+    ),
+  );
 }
 
 class FadeSlideIn extends StatelessWidget {
@@ -91,15 +91,15 @@ class FadeSlideIn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: Duration(milliseconds: 280 + index * 70),
-        curve: Curves.easeOutCubic,
-        child: child,
-        builder: (_, v, child) => Opacity(
-          opacity: v,
-          child: Transform.translate(offset: Offset(0, 18 * (1 - v)), child: child),
-        ),
-      );
+    tween: Tween(begin: 0, end: 1),
+    duration: Duration(milliseconds: 280 + index * 70),
+    curve: Curves.easeOutCubic,
+    child: child,
+    builder: (_, v, child) => Opacity(
+      opacity: v,
+      child: Transform.translate(offset: Offset(0, 18 * (1 - v)), child: child),
+    ),
+  );
 }
 
 class BusyButton extends StatelessWidget {
@@ -120,18 +120,18 @@ class BusyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton(
-        style: FilledButton.styleFrom(backgroundColor: color),
-        onPressed: busy || !enabled ? null : onPressed,
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: busy
-              ? const SizedBox.square(
-                  dimension: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2.5),
-                )
-              : Text(label),
-        ),
-      );
+    style: FilledButton.styleFrom(backgroundColor: color),
+    onPressed: busy || !enabled ? null : onPressed,
+    child: AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      child: busy
+          ? const SizedBox.square(
+              dimension: 22,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            )
+          : Text(label),
+    ),
+  );
 }
 
 class EmptyState extends StatelessWidget {
@@ -142,17 +142,17 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(32),
-        child: FadeSlideIn(
-          child: Column(
-            children: [
-              Icon(icon, size: 56, color: Brand.sky),
-              const SizedBox(height: 12),
-              Text(text, textAlign: TextAlign.center),
-            ],
-          ),
-        ),
-      );
+    padding: const EdgeInsets.all(32),
+    child: FadeSlideIn(
+      child: Column(
+        children: [
+          Icon(icon, size: 56, color: Brand.sky),
+          const SizedBox(height: 12),
+          Text(text, textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
 }
 
 class LabelValue extends StatelessWidget {
@@ -163,13 +163,13 @@ class LabelValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: const TextStyle(color: Brand.muted)),
-            Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label, style: const TextStyle(color: Brand.muted)),
+        Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+      ],
+    ),
+  );
 }

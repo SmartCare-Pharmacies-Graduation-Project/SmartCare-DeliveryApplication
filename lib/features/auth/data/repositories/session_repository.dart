@@ -49,11 +49,13 @@ class SessionRepository {
     await _tokens.clearTokens();
   }
 
-  Future<Either<AppFailure, Unit>> changePassword(String current, String next) =>
-      _post('change-password', {
-        'currentPassword': current,
-        'newPassword': next,
-      });
+  Future<Either<AppFailure, Unit>> changePassword(
+    String current,
+    String next,
+  ) => _post('change-password', {
+    'currentPassword': current,
+    'newPassword': next,
+  });
 
   Future<Either<AppFailure, Unit>> sendResetCode(String email) =>
       _post('send-reset-code', {'email': email});
@@ -61,8 +63,10 @@ class SessionRepository {
   Future<Either<AppFailure, Unit>> resendResetCode(String email) =>
       _post('resend-reset-code', {'email': email});
 
-  Future<Either<AppFailure, Unit>> confirmResetCode(String email, String code) =>
-      _post('confirm-reset-password-code', {'email': email, 'code': code});
+  Future<Either<AppFailure, Unit>> confirmResetCode(
+    String email,
+    String code,
+  ) => _post('confirm-reset-password-code', {'email': email, 'code': code});
 
   Future<Either<AppFailure, Unit>> resetPassword(String email, String next) =>
       _post('reset-password', {'email': email, 'newPassword': next});

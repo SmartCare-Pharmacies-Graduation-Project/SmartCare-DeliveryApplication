@@ -5,11 +5,11 @@ abstract final class Launcher {
       _open(Uri(scheme: 'tel', path: phone));
 
   static Future<bool> directions(double latitude, double longitude) => _open(
-        Uri.https('www.google.com', '/maps/dir/', {
-          'api': '1',
-          'destination': '$latitude,$longitude',
-        }),
-      );
+    Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': '$latitude,$longitude',
+    }),
+  );
 
   static Future<bool> _open(Uri uri) async {
     try {

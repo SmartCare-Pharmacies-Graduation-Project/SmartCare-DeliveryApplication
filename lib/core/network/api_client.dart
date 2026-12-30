@@ -47,8 +47,9 @@ class ApiClient {
         options: Options(method: method),
       );
       final json = response.data;
-      if (json is! Map)
+      if (json is! Map) {
         return const Left(AppFailure('رد غير مفهوم من الخادم.'));
+      }
       if (json['succeeded'] != true) {
         return Left(
           AppFailure(

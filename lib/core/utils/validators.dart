@@ -5,12 +5,13 @@ abstract final class Validators {
 
   static String? email(String? v) =>
       RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch((v ?? '').trim())
-          ? null
-          : 'اكتب بريد إلكتروني صحيح';
+      ? null
+      : 'اكتب بريد إلكتروني صحيح';
 
   static String? newPassword(String? v) {
     final p = v ?? '';
-    final strong = p.length >= 12 &&
+    final strong =
+        p.length >= 12 &&
         !p.contains(' ') &&
         RegExp('[A-Z]').hasMatch(p) &&
         RegExp('[a-z]').hasMatch(p) &&

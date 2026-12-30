@@ -24,15 +24,16 @@ abstract final class Brand {
       scaffoldBackgroundColor: ice,
     );
     OutlineInputBorder field(Color color) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: color, width: 1.4),
-        );
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: color, width: 1.4),
+    );
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
     );
     return base.copyWith(
-      textTheme: GoogleFonts.readexProTextTheme(base.textTheme)
-          .apply(bodyColor: navy, displayColor: navy),
+      textTheme: GoogleFonts.readexProTextTheme(
+        base.textTheme,
+      ).apply(bodyColor: navy, displayColor: navy),
       appBarTheme: AppBarTheme(
         backgroundColor: navy,
         foregroundColor: Colors.white,
